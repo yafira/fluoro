@@ -60,20 +60,20 @@
 /* the "new" tag blinks so people notice it; it stops for people who turn off motion */
 .tabs .loop-new {
   position: absolute;
-  top: -12px;
-  right: -14px;
+  top: -14px;
+  right: -16px;
   display: inline-block;
-  line-height: 1;
-  padding: 4px 9px;
-  font: 700 12px/1 system-ui, -apple-system, sans-serif;
-  letter-spacing: 0.08em;
+  padding: 5px 10px 4px;
+  font: 800 11px/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-shadow: none;
-  color: var(--loop-key);
-  background: var(--loop-pink);
-  border: 2px solid var(--loop-key);
+  color: #1b1b1b;
+  background: #ffe14d;
+  border: 2px solid #1b1b1b;
   border-radius: 999px;
-  box-shadow: 2px 2px 0 var(--loop-blue);
+  box-shadow: 2px 2px 0 #ff48b0;
+  transform: rotate(6deg);
+  pointer-events: none;
   animation: loop-blink 1.2s steps(2, start) infinite;
 }
 @keyframes loop-blink {
