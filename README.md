@@ -19,8 +19,19 @@ Fluoro fakes risograph prints in the browser. It rebuilds the print process inst
 
 - [Add it to your site](#add-it-to-your-site)
 - [Try the tool](#try-the-tool)
+- [What's new in 0.4.0](#whats-new-in-040)
+- [Fluoro Print](#fluoro-print)
+- [Fluoro Loop](#fluoro-loop)
 - [How it works](#how-it-works)
 - [Limits](#limits)
+
+## What's new in 0.4.0
+
+- **Fluoro Loop**: a new page at [fluoro.ink/animate.html](https://www.fluoro.ink/animate.html) that turns a GIF or a short video into a looping riso print, and downloads it as a GIF or a video. It's also on the homepage. Clips are capped at four seconds.
+- **Print and Loop tabs**: the homepage now switches between Fluoro Print and Fluoro Loop.
+- **`fluoro-riso/animate`**: a new entry point for the animation helpers: `animateVideo`, `animateGif`, `animateImage`, `toGif` and `toVideo`. It's kept out of the main bundle, so the script tag doesn't grow.
+- **Fluoro Print** is the name of the still-image tool on fluoro.ink.
+- The site moved to [fluoro.ink](https://www.fluoro.ink). The old `fluoro-riso.vercel.app` address redirects there.
 
 ## Add it to your site
 
@@ -149,19 +160,26 @@ To run it locally, open `index.html` in a browser; it works from `file://`. To w
 
 ## Fluoro Loop
 
-`fluoro-riso/animate` turns a GIF or a short video into a looping riso print, then exports it as an animated GIF or a video. It can also loop a still image with `animateImage`. [Fluoro Loop](https://www.fluoro.ink/animate.html) does this in the browser: upload a GIF or a short video and download the loop.
+[Fluoro Loop](https://www.fluoro.ink/animate.html) turns a GIF or a short video into a looping riso print in the browser. Upload a file, pick the inks and paper, and download the loop as a GIF or a video. Clips are capped at the first four seconds, and a video plays back at its own speed. Your file stays on your computer.
+
+The same features are in `fluoro-riso/animate`:
 
 ```js
-import { animateImage, toGif, toVideo } from "fluoro-riso/animate";
+import { animateVideo, animateGif, animateImage, toGif, toVideo } from "fluoro-riso/animate";
 
-const img = document.querySelector("img");
-const { frames, delay } = await animateImage(img, { motion: "wobble", frames: 12, delay: 90 });
+// a video element that has loaded its metadata
+const { frames, delay } = await animateVideo(video, { frames: 12, inkA: "#ff6c2f", inkB: "#00838a" });
+
+// the bytes of a gif; needs the ImageDecoder api, so chromium browsers for now
+const clip = await animateGif(gifBytes, { frames: 12, delay: 90 });
 
 const gif = toGif(frames, delay);              // a looping gif, as a Blob
 const video = await toVideo(frames, delay);    // one loop recorded in real time: webm, or mp4 in Safari
 ```
 
-`motion` picks what moves:
+`animateVideo` samples frames evenly across the first four seconds (the constant `CLIP_SECONDS`), and sets the loop speed to match the clip. `animateGif` uses every frame of the GIF, spread across the number of frames you ask for, and plays at `delay` milliseconds per frame.
+
+`animateImage` loops a still image instead. It takes a `motion` option:
 
 - `"wobble"`: the second ink swings around its registration point.
 - `"press"`: the grain changes on every frame, like the jitter of a press run.
@@ -170,7 +188,7 @@ const video = await toVideo(frames, delay);    // one loop recorded in real time
 
 Other options: `frames` (default `12`), `delay` (milliseconds per frame, default `90`), `wobble` (how far the second ink swings, in pixels, default `2`). Any `printImage` option also works, such as `inkA`, `inkB`, `paper`, `cell` and `grain`.
 
-The image has to be same-origin or served with CORS headers, the same as `printImage`. `toVideo` needs `MediaRecorder`, which most current browsers have, and it records in real time, so a 12-frame loop at 90 ms takes just over a second.
+The source has to be same-origin or served with CORS headers, the same as `printImage`. `toVideo` needs `MediaRecorder`, which most current browsers have, and it records in real time, so a 12-frame loop at 90 ms takes just over a second.
 
 ## How it works
 
@@ -185,6 +203,9 @@ The full write-up, with figures for every stage, the decisions behind it, the to
 - The filter produces grain rather than true halftone dots. Use the canvas pipeline when you need dots.
 - Two inks cannot reproduce every color. Pick inks that suit the image.
 - In `"screen"` motion the dots can jump slightly where the loop restarts, because the halftone lattice isn't aligned with a whole cell shift.
+- `animateVideo` and Fluoro Loop use only the first four seconds of a clip. Longer clips are cut short, not sped up.
+- `animateGif` needs the `ImageDecoder` api, which Chromium browsers have. Safari and Firefox can't read GIF frames yet, so use a video there.
+- Video support depends on the browser's codecs. Safari opens most iPhone `.mov` files, and an `.mp4` works in the most browsers.
 
 ## License
 
