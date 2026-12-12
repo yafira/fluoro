@@ -19,11 +19,20 @@ Fluoro fakes risograph prints in the browser. It rebuilds the print process inst
 
 - [Add it to your site](#add-it-to-your-site)
 - [Try the tool](#try-the-tool)
+- [What's new in 0.4.3](#whats-new-in-043)
 - [What's new in 0.4.1](#whats-new-in-041)
 - [Fluoro Print](#fluoro-print)
 - [Fluoro Loop](#fluoro-loop)
 - [How it works](#how-it-works)
 - [Limits](#limits)
+
+## What's new in 0.4.3
+
+- **Drop zone**: the Fluoro Loop preview takes a dropped GIF or video, or a click to browse.
+- **One download**: the Download button saves a GIF for a GIF upload and a video for a video upload.
+- **Drag out**: drag the finished loop from the preview as a GIF file.
+- **Loop tab tag**: a blinking "new" tag sits on the Loop tab.
+- **Clean URL**: the loop page is at [fluoro.ink/animate](https://www.fluoro.ink/animate).
 
 ## What's new in 0.4.1
 
