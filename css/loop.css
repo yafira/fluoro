@@ -59,9 +59,11 @@
 
 /* the "new" tag blinks so people notice it; it stops for people who turn off motion */
 .tabs .loop-new {
+  position: absolute;
+  top: -12px;
+  right: -14px;
   display: inline-block;
-  vertical-align: middle;
-  margin-left: 10px;
+  line-height: 1;
   padding: 4px 9px;
   font: 700 12px/1 system-ui, -apple-system, sans-serif;
   letter-spacing: 0.08em;
@@ -85,6 +87,7 @@
 .sheet [hidden] { display: none !important; }
 .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
 .tabs [role="tab"] {
+  position: relative;
   font: 700 15px/1 system-ui, -apple-system, sans-serif;
   padding: 12px 20px;
   color: #1b1b1b;
