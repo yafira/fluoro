@@ -23,34 +23,25 @@
     main button { font: 600 15px/1 system-ui, -apple-system, sans-serif; padding: 12px 18px; color: var(--key); background: var(--pink); border: 2px solid var(--key); border-radius: 999px; box-shadow: 3px 3px 0 var(--blue); cursor: pointer; }
     main button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     main button:disabled { background: #e4dfd3; color: var(--dim); box-shadow: none; cursor: default; }
+    input[type="range"]:disabled { opacity: 0.4; }
+    select:disabled { opacity: 0.4; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Animate an image, riso style</h1>
-    <p>Upload an image, a GIF, or a video. Fluoro prints it in two inks and turns it into a short loop you can download as a GIF or a video. Your file stays on your computer.</p>
+    <h1>Riso a GIF or a clip</h1>
+    <p>Upload a GIF or a short video of up to four seconds. Fluoro prints each frame in two inks and turns it into a loop you can download as a GIF or a video. Your file stays on your computer. For still images, use the <a href="index.html">Fluoro tool</a>.</p>
 
     <div class="row">
-      <label>Image <input type="file" id="file" accept="image/*,video/*" /></label>
+      <label>Clip <input type="file" id="file" accept="video/*,image/gif" /></label>
     </div>
 
     <div class="row">
-      <label>Motion
-        <select id="motion">
-          <option value="wobble">Wobble (ink drifts)</option>
-          <option value="press">Press (grain jitters)</option>
-          <option value="screen">Screen (dots slide)</option>
-          <option value="all">All of them</option>
-        </select>
-      </label>
       <label>Frames <output id="framesO">12</output>
         <input type="range" id="frames" min="6" max="24" step="1" value="12" />
       </label>
-      <label>Speed (ms per frame) <output id="speedO">90</output>
+      <label>Speed (ms per frame, GIFs only) <output id="speedO">90</output>
         <input type="range" id="speed" min="40" max="250" step="10" value="90" />
-      </label>
-      <label>Wobble <output id="wobbleO">2</output>
-        <input type="range" id="wobble" min="0" max="6" step="1" value="2" />
       </label>
     </div>
 
@@ -67,15 +58,13 @@
       </label>
     </div>
 
-    <canvas id="preview" aria-label="animated riso preview"></canvas>
+    <canvas id="preview" aria-label="riso preview of the clip"></canvas>
     <p id="status" role="status"></p>
 
     <div class="row">
       <button class="btn" type="button" id="dl-gif" disabled>Download GIF</button>
       <button class="btn" type="button" id="dl-video" disabled>Download video</button>
     </div>
-
-    <img id="src" alt="" hidden />
   </main>
 
   <script src="dist/animate.js" defer></script>
