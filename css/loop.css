@@ -80,3 +80,19 @@
 @media (prefers-reduced-motion: reduce) {
   #loop .loop-new { animation: none; }
 }
+
+/* the print and loop tabs */
+.sheet [hidden] { display: none !important; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+.tabs [role="tab"] {
+  font: 700 15px/1 system-ui, -apple-system, sans-serif;
+  padding: 12px 20px;
+  color: #1b1b1b;
+  background: #fff;
+  border: 2px solid #1b1b1b;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #0078bf;
+  cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: #ff48b0; }
+.tabs [role="tab"]:focus-visible { outline: 3px solid #0078bf; outline-offset: 3px; }
