@@ -6,12 +6,23 @@
   <title>Fluoro: animate</title>
   <link rel="stylesheet" href="css/styles.css" />
   <style>
-    main { max-width: 760px; margin: 0 auto; padding: 32px 20px; font: 16px/1.5 system-ui, -apple-system, sans-serif; }
+    /* riso palette: paper, pink and blue inks, near-black key */
+    :root { --paper: #f3f0e9; --pink: #ff48b0; --blue: #0078bf; --key: #1b1b1b; --dim: #6b6b6b; }
+    html, body { background: var(--paper) !important; color: var(--key) !important; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px; font: 16px/1.5 system-ui, -apple-system, sans-serif; color: var(--key); }
+    h1 { color: var(--key); text-shadow: 3px 3px 0 var(--pink); }
+    main > p { color: var(--key); }
     .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 14px 0; }
-    .row label { display: grid; gap: 4px; font-size: 14px; }
-    #preview { display: block; width: 100%; max-width: 640px; height: auto; border: 2px solid #1b1b1b; background: #f3f0e9; }
-    #status { min-height: 1.5em; font-size: 14px; }
-    button:disabled { opacity: 0.4; cursor: default; }
+    .row label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--key); }
+    .row output { color: var(--blue); font-weight: 700; }
+    input[type="range"] { accent-color: var(--pink); width: 180px; }
+    select, input[type="file"] { color: var(--key); font: inherit; }
+    select { background: #fff; border: 2px solid var(--key); border-radius: 0; padding: 6px 10px; box-shadow: 3px 3px 0 var(--blue); }
+    #preview { display: block; width: 100%; max-width: 640px; height: auto; border: 2px solid var(--key); background: var(--paper); box-shadow: 6px 6px 0 var(--blue); margin: 28px 0 24px; }
+    #status { min-height: 1.5em; font-size: 14px; color: var(--blue); font-weight: 600; }
+    main button { font: 600 15px/1 system-ui, -apple-system, sans-serif; padding: 12px 18px; color: var(--key); background: var(--pink); border: 2px solid var(--key); border-radius: 999px; box-shadow: 3px 3px 0 var(--blue); cursor: pointer; }
+    main button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    main button:disabled { background: #e4dfd3; color: var(--dim); box-shadow: none; cursor: default; }
   </style>
 </head>
 <body>
