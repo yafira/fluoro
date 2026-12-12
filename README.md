@@ -139,17 +139,17 @@ The difference comes from how browsers draw fixed elements: Safari and Firefox d
 
 `printImage` can only read images from your own site, or from other sites that send CORS headers. Both page modes work on everything the browser draws, including video.
 
-## Try the tool
+## Fluoro Print
 
-The Fluoro tool is at [fluoro-riso.vercel.app](https://fluoro-riso.vercel.app): load your own image, pick inks and a screen, pull reprints, and see the same print applied to a live page layout. Images are downscaled to 640px on the long side and never leave the browser.
+Fluoro Print is at [fluoro.ink](https://www.fluoro.ink): load your own image, pick inks and a screen, pull reprints, and see the same print applied to a live page layout. Images are downscaled to 640px on the long side and never leave the browser.
 
 ![Demo: loading an image, cycling ink presets, switching screens, and adjusting the print-flaw sliders in Fluoro](https://raw.githubusercontent.com/yafira/fluoro/main/docs/images/demo.gif)
 
 To run it locally, open `index.html` in a browser; it works from `file://`. To work on the package too, run `npm install` once, then `npm run dev` and open http://127.0.0.1:5173, which serves the site and rebuilds `dist/fluoro.js` on every reload.
 
-## Animate an image
+## Fluoro Loop
 
-`fluoro-riso/animate` turns one image into a short loop of riso prints, then exports it as an animated GIF or a video. The [animate page](https://www.fluoro.ink/animate.html) does this in the browser: upload an image, pick a motion, and download the result.
+`fluoro-riso/animate` turns a GIF or a short video into a looping riso print, then exports it as an animated GIF or a video. It can also loop a still image with `animateImage`. [Fluoro Loop](https://www.fluoro.ink/animate.html) does this in the browser: upload a GIF or a short video and download the loop.
 
 ```js
 import { animateImage, toGif, toVideo } from "fluoro-riso/animate";
