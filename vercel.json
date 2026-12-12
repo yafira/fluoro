@@ -1,9 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "fluoro-riso.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "fluoro-riso.vercel.app"
+        }
+      ],
       "destination": "https://www.fluoro.ink/:path*",
       "permanent": true
     }

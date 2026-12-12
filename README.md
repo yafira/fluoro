@@ -27,7 +27,7 @@ Fluoro fakes risograph prints in the browser. It rebuilds the print process inst
 
 ## What's new in 0.4.1
 
-- **Fluoro Loop**: a new page at [fluoro.ink/animate.html](https://www.fluoro.ink/animate.html) that turns a GIF or a short video into a looping riso print, and downloads it as a GIF or a video. It's also on the homepage. Clips are capped at four seconds.
+- **Fluoro Loop**: a new page at [fluoro.ink/animate](https://www.fluoro.ink/animate) that turns a GIF or a short video into a looping riso print, and downloads it as a GIF or a video. It's also on the homepage. Clips are capped at four seconds.
 - **Print and Loop tabs**: the homepage now switches between Fluoro Print and Fluoro Loop.
 - **`fluoro-riso/animate`**: a new entry point for the animation helpers: `animateVideo`, `animateGif`, `animateImage`, `toGif` and `toVideo`. It's kept out of the main bundle, so the script tag doesn't grow.
 - **Fluoro Print** is the name of the still-image tool on fluoro.ink.
@@ -160,7 +160,9 @@ To run it locally, open `index.html` in a browser; it works from `file://`. To w
 
 ## Fluoro Loop
 
-[Fluoro Loop](https://www.fluoro.ink/animate.html) turns a GIF or a short video into a looping riso print in the browser. Upload a file, pick the inks and paper, and download the loop as a GIF or a video. Clips are capped at the first four seconds, and a video plays back at its own speed. Your file stays on your computer.
+[Fluoro Loop](https://www.fluoro.ink/animate) turns a GIF or a short video into a looping riso print in the browser. Upload a file, pick the inks and paper, and download the loop as a GIF or a video. Clips are capped at the first four seconds, and a video plays back at its own speed. Your file stays on your computer.
+
+![A riso loop made with Fluoro Loop](examples/riso-loop-example.gif)
 
 The same features are in `fluoro-riso/animate`:
 
