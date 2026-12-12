@@ -56,3 +56,27 @@
 }
 #loop button:focus-visible { outline: 3px solid var(--loop-blue); outline-offset: 3px; }
 #loop button:disabled { background: #e4dfd3; color: var(--loop-dim); box-shadow: none; cursor: default; }
+
+/* the "new" tag blinks so people notice it; it stops for people who turn off motion */
+#loop .loop-new {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 10px;
+  padding: 4px 9px;
+  font: 700 12px/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: none;
+  color: var(--loop-key);
+  background: var(--loop-pink);
+  border: 2px solid var(--loop-key);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--loop-blue);
+  animation: loop-blink 1.2s steps(2, start) infinite;
+}
+@keyframes loop-blink {
+  to { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loop .loop-new { animation: none; }
+}
