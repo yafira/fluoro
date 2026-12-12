@@ -7,6 +7,7 @@
   "module": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
+    "./animate": "./src/animate.js",
     "./auto": "./dist/fluoro.js",
     "./package.json": "./package.json"
   },
@@ -21,7 +22,7 @@
   ],
   "scripts": {
     "dev": "esbuild src/auto.js --bundle --format=iife --target=es2018 --outfile=dist/fluoro.js --servedir=. --serve=5173",
-    "bundle": "esbuild src/auto.js --bundle --minify --format=iife --target=es2018 --outfile=dist/fluoro.js",
+    "bundle": "esbuild src/auto.js --bundle --minify --format=iife --target=es2018 --outfile=dist/fluoro.js && esbuild src/animate-page.js --bundle --minify --format=iife --target=es2018 --outfile=dist/animate.js",
     "prepublishOnly": "npm run bundle"
   },
   "keywords": [
@@ -42,5 +43,8 @@
   "homepage": "https://www.fluoro.ink",
   "devDependencies": {
     "esbuild": "^0.25.0"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3"
   }
 }

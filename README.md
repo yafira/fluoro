@@ -11,7 +11,7 @@ Riso-fy (almost) anything.
   </tr>
 </table>
 
-Fluoro fakes risograph prints in the browser. It rebuilds the print process instead of applying a filter: one layer per ink, each screened to 1-bit, then overprinted on paper with a little misregistration and grain. It works on images, and on live web pages, so any site can add a Riso-fy button with one line of HTML. The package has no dependencies.
+Fluoro fakes risograph prints in the browser. It rebuilds the print process instead of applying a filter: one layer per ink, each screened to 1-bit, then overprinted on paper with a little misregistration and grain. It works on images, and on live web pages, so any site can add a Riso-fy button with one line of HTML. The core package has no dependencies. The animation helpers use one small GIF encoder, `gifenc`, and only load it when you import from `fluoro-riso/animate`.
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/fluoro-riso" defer></script>
@@ -147,6 +147,31 @@ The Fluoro tool is at [fluoro-riso.vercel.app](https://fluoro-riso.vercel.app): 
 
 To run it locally, open `index.html` in a browser; it works from `file://`. To work on the package too, run `npm install` once, then `npm run dev` and open http://127.0.0.1:5173, which serves the site and rebuilds `dist/fluoro.js` on every reload.
 
+## Animate an image
+
+`fluoro-riso/animate` turns one image into a short loop of riso prints, then exports it as an animated GIF or a video. The [animate page](https://www.fluoro.ink/animate.html) does this in the browser: upload an image, pick a motion, and download the result.
+
+```js
+import { animateImage, toGif, toVideo } from "fluoro-riso/animate";
+
+const img = document.querySelector("img");
+const { frames, delay } = await animateImage(img, { motion: "wobble", frames: 12, delay: 90 });
+
+const gif = toGif(frames, delay);              // a looping gif, as a Blob
+const video = await toVideo(frames, delay);    // one loop recorded in real time: webm, or mp4 in Safari
+```
+
+`motion` picks what moves:
+
+- `"wobble"`: the second ink swings around its registration point.
+- `"press"`: the grain changes on every frame, like the jitter of a press run.
+- `"screen"`: the halftone dots slide across the image.
+- `"all"`: all three together.
+
+Other options: `frames` (default `12`), `delay` (milliseconds per frame, default `90`), `wobble` (how far the second ink swings, in pixels, default `2`). Any `printImage` option also works, such as `inkA`, `inkB`, `paper`, `cell` and `grain`.
+
+The image has to be same-origin or served with CORS headers, the same as `printImage`. `toVideo` needs `MediaRecorder`, which most current browsers have, and it records in real time, so a 12-frame loop at 90 ms takes just over a second.
+
 ## How it works
 
 Each ink is matched to the color channel it absorbs, that channel becomes a coverage map, the map is screened to 1-bit with halftone dots, a Bayer dither or grain, and the layers are multiplied onto paper with the second ink slightly offset. Filter mode does the same separation on the page inside an SVG filter, and lite mode, the default, approximates it with blend layers.
@@ -159,6 +184,7 @@ The full write-up, with figures for every stage, the decisions behind it, the to
 - In filter mode, outside Chrome-based browsers, fixed headers scroll with the page while it is printed. See [Browser support](#browser-support).
 - The filter produces grain rather than true halftone dots. Use the canvas pipeline when you need dots.
 - Two inks cannot reproduce every color. Pick inks that suit the image.
+- In `"screen"` motion the dots can jump slightly where the loop restarts, because the halftone lattice isn't aligned with a whole cell shift.
 
 ## License
 

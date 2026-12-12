@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fluoro: animate</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px; font: 16px/1.5 system-ui, -apple-system, sans-serif; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 14px 0; }
+    .row label { display: grid; gap: 4px; font-size: 14px; }
+    #preview { display: block; width: 100%; max-width: 640px; height: auto; border: 2px solid #1b1b1b; background: #f3f0e9; }
+    #status { min-height: 1.5em; font-size: 14px; }
+    button:disabled { opacity: 0.4; cursor: default; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Animate an image, riso style</h1>
+    <p>Upload an image. Fluoro prints it in two inks and turns it into a short loop you can download as a GIF or a video. Your image stays on your computer.</p>
+
+    <div class="row">
+      <label>Image <input type="file" id="file" accept="image/*" /></label>
+    </div>
+
+    <div class="row">
+      <label>Motion
+        <select id="motion">
+          <option value="wobble">Wobble (ink drifts)</option>
+          <option value="press">Press (grain jitters)</option>
+          <option value="screen">Screen (dots slide)</option>
+          <option value="all">All of them</option>
+        </select>
+      </label>
+      <label>Frames <output id="framesO">12</output>
+        <input type="range" id="frames" min="6" max="24" step="1" value="12" />
+      </label>
+      <label>Speed (ms per frame) <output id="speedO">90</output>
+        <input type="range" id="speed" min="40" max="250" step="10" value="90" />
+      </label>
+      <label>Wobble <output id="wobbleO">2</output>
+        <input type="range" id="wobble" min="0" max="6" step="1" value="2" />
+      </label>
+    </div>
+
+    <canvas id="preview" aria-label="animated riso preview"></canvas>
+    <p id="status" role="status"></p>
+
+    <div class="row">
+      <button class="btn" type="button" id="dl-gif" disabled>Download GIF</button>
+      <button class="btn" type="button" id="dl-video" disabled>Download video</button>
+    </div>
+
+    <img id="src" alt="" hidden />
+  </main>
+
+  <script src="dist/animate.js" defer></script>
+</body>
+</html>
