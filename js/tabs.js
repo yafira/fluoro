@@ -13,7 +13,7 @@
   bar.setAttribute("aria-label", "Fluoro tools");
   bar.innerHTML =
     '<button type="button" role="tab" data-tab="print" aria-selected="true">Print</button>' +
-    '<button type="button" role="tab" data-tab="loop" aria-selected="false">Loop</button>';
+    '<button type="button" role="tab" data-tab="loop" aria-selected="false">Loop <span class="loop-new">new</span></button>';
   anchor.after(bar);
 
   // everything after the tabs is the print panel, except the loop section (the install block stays with print)

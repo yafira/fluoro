@@ -58,7 +58,7 @@
 #loop button:disabled { background: #e4dfd3; color: var(--loop-dim); box-shadow: none; cursor: default; }
 
 /* the "new" tag blinks so people notice it; it stops for people who turn off motion */
-#loop .loop-new {
+.tabs .loop-new {
   display: inline-block;
   vertical-align: middle;
   margin-left: 10px;
@@ -78,7 +78,7 @@
   to { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #loop .loop-new { animation: none; }
+  .tabs .loop-new { animation: none; }
 }
 
 /* the print and loop tabs */
