@@ -14,6 +14,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/loop.css" />
     <link
       rel="icon"
       type="image/png"
@@ -316,6 +317,45 @@
         </div>
       </section>
 
+      <section id="loop">
+        <h2>Fluoro Loop</h2>
+        <p>Upload a GIF or a short video of up to four seconds. Your file stays on your computer.</p>
+
+        <div class="row">
+          <label>Clip <input type="file" id="loop-file" accept="video/*,image/gif" /></label>
+        </div>
+
+        <div class="row">
+          <label>Frames <output id="loop-framesO">12</output>
+            <input type="range" id="loop-frames" min="6" max="24" step="1" value="12" />
+          </label>
+          <label>Speed (ms per frame, GIFs only) <output id="loop-speedO">90</output>
+            <input type="range" id="loop-speed" min="40" max="250" step="10" value="90" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Inks
+            <select id="loop-inks">
+              <option value="pink-blue">Pink and blue</option>
+              <option value="orange-teal">Orange and teal</option>
+              <option value="green-purple">Green and purple</option>
+            </select>
+          </label>
+          <label>Paper
+            <input type="color" id="loop-paper" value="#f3f0e9" />
+          </label>
+        </div>
+
+        <canvas id="loop-preview" aria-label="riso preview of the clip"></canvas>
+        <p id="loop-status" role="status"></p>
+
+        <div class="row">
+          <button type="button" id="loop-dl-gif" disabled>Download GIF</button>
+          <button type="button" id="loop-dl-video" disabled>Download video</button>
+        </div>
+      </section>
+
       <section class="install">
         <h2>Put it on your site</h2>
         <p>
@@ -355,5 +395,6 @@
     <script src="js/scene.js"></script>
     <script src="js/filter.js"></script>
     <script src="js/app.js"></script>
+    <script src="dist/animate.js" defer></script>
   </body>
 </html>

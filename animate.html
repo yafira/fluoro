@@ -5,68 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Fluoro Loop</title>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/loop.css" />
   <style>
-    /* riso palette: paper, pink and blue inks, near-black key */
-    :root { --paper: #f3f0e9; --pink: #ff48b0; --blue: #0078bf; --key: #1b1b1b; --dim: #6b6b6b; }
-    html, body { background: var(--paper) !important; color: var(--key) !important; }
-    main { max-width: 760px; margin: 0 auto; padding: 32px 20px; font: 16px/1.5 system-ui, -apple-system, sans-serif; color: var(--key); }
-    h1 { color: var(--key); text-shadow: 3px 3px 0 var(--pink); }
-    main > p { color: var(--key); }
-    .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 14px 0; }
-    .row label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--key); }
-    .row output { color: var(--blue); font-weight: 700; }
-    input[type="range"] { accent-color: var(--pink); width: 180px; }
-    select, input[type="file"] { color: var(--key); font: inherit; }
-    select { background: #fff; border: 2px solid var(--key); border-radius: 0; padding: 6px 10px; box-shadow: 3px 3px 0 var(--blue); }
-    #preview { display: block; width: 100%; max-width: 640px; height: auto; border: 2px solid var(--key); background: var(--paper); box-shadow: 6px 6px 0 var(--blue); margin: 28px 0 24px; }
-    #status { min-height: 1.5em; font-size: 14px; color: var(--blue); font-weight: 600; }
-    main button { font: 600 15px/1 system-ui, -apple-system, sans-serif; padding: 12px 18px; color: var(--key); background: var(--pink); border: 2px solid var(--key); border-radius: 999px; box-shadow: 3px 3px 0 var(--blue); cursor: pointer; }
-    main button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-    main button:disabled { background: #e4dfd3; color: var(--dim); box-shadow: none; cursor: default; }
-    input[type="range"]:disabled { opacity: 0.4; }
-    select:disabled { opacity: 0.4; }
+    html, body { background: #f3f0e9 !important; color: #1b1b1b !important; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Fluoro Loop</h1>
-    <p>Upload a GIF or a short video of up to four seconds. Fluoro Loop prints each frame in two inks and turns it into a loop you can download as a GIF or a video. Your file stays on your computer. For still images, use <a href="index.html">Fluoro Print</a>.</p>
+    <section id="loop">
+        <h2>Fluoro Loop</h2>
+        <p>Upload a GIF or a short video of up to four seconds. Your file stays on your computer.</p>
 
-    <div class="row">
-      <label>Clip <input type="file" id="file" accept="video/*,image/gif" /></label>
-    </div>
+        <div class="row">
+          <label>Clip <input type="file" id="loop-file" accept="video/*,image/gif" /></label>
+        </div>
 
-    <div class="row">
-      <label>Frames <output id="framesO">12</output>
-        <input type="range" id="frames" min="6" max="24" step="1" value="12" />
-      </label>
-      <label>Speed (ms per frame, GIFs only) <output id="speedO">90</output>
-        <input type="range" id="speed" min="40" max="250" step="10" value="90" />
-      </label>
-    </div>
+        <div class="row">
+          <label>Frames <output id="loop-framesO">12</output>
+            <input type="range" id="loop-frames" min="6" max="24" step="1" value="12" />
+          </label>
+          <label>Speed (ms per frame, GIFs only) <output id="loop-speedO">90</output>
+            <input type="range" id="loop-speed" min="40" max="250" step="10" value="90" />
+          </label>
+        </div>
 
-    <div class="row">
-      <label>Inks
-        <select id="inks">
-          <option value="pink-blue">Pink and blue</option>
-          <option value="orange-teal">Orange and teal</option>
-          <option value="green-purple">Green and purple</option>
-        </select>
-      </label>
-      <label>Paper
-        <input type="color" id="paper" value="#f3f0e9" />
-      </label>
-    </div>
+        <div class="row">
+          <label>Inks
+            <select id="loop-inks">
+              <option value="pink-blue">Pink and blue</option>
+              <option value="orange-teal">Orange and teal</option>
+              <option value="green-purple">Green and purple</option>
+            </select>
+          </label>
+          <label>Paper
+            <input type="color" id="loop-paper" value="#f3f0e9" />
+          </label>
+        </div>
 
-    <canvas id="preview" aria-label="riso preview of the clip"></canvas>
-    <p id="status" role="status"></p>
+        <canvas id="loop-preview" aria-label="riso preview of the clip"></canvas>
+        <p id="loop-status" role="status"></p>
 
-    <div class="row">
-      <button class="btn" type="button" id="dl-gif" disabled>Download GIF</button>
-      <button class="btn" type="button" id="dl-video" disabled>Download video</button>
-    </div>
+        <div class="row">
+          <button type="button" id="loop-dl-gif" disabled>Download GIF</button>
+          <button type="button" id="loop-dl-video" disabled>Download video</button>
+        </div>
+      </section>
+    <p><a href="index.html">Fluoro Print</a> handles still images.</p>
   </main>
-
   <script src="dist/animate.js" defer></script>
 </body>
 </html>

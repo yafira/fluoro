@@ -3,7 +3,7 @@
 import { animateVideo, animateGif, toGif, toVideo } from "./animate.js";
 import { INKS } from "./defaults.js";
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById("loop-" + id);
 const preview = $("preview");
 const pctx = preview.getContext("2d");
 const status = $("status");

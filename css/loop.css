@@ -1,0 +1,58 @@
+/* fluoro loop: the gif and clip page, scoped to #loop so it can sit inside any page */
+#loop {
+  --loop-paper: #f3f0e9;
+  --loop-pink: #ff48b0;
+  --loop-blue: #0078bf;
+  --loop-key: #1b1b1b;
+  --loop-dim: #6b6b6b;
+  max-width: 760px;
+  margin: 48px auto;
+  padding: 0 20px;
+  font: 16px/1.5 system-ui, -apple-system, sans-serif;
+  color: var(--loop-key);
+}
+#loop h2 {
+  color: var(--loop-key);
+  text-shadow: 3px 3px 0 var(--loop-pink);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+#loop p { color: var(--loop-key); }
+#loop .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 14px 0; }
+#loop label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--loop-key); }
+#loop output { color: var(--loop-blue); font-weight: 700; }
+#loop input[type="range"] { accent-color: var(--loop-pink); width: 180px; }
+#loop input[type="range"]:disabled { opacity: 0.4; }
+#loop select, #loop input[type="file"] { color: var(--loop-key); font: inherit; }
+#loop select {
+  background: #fff;
+  border: 2px solid var(--loop-key);
+  border-radius: 0;
+  padding: 6px 10px;
+  box-shadow: 3px 3px 0 var(--loop-blue);
+}
+#loop select:disabled { opacity: 0.4; }
+#loop-preview {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border: 2px solid var(--loop-key);
+  background: var(--loop-paper);
+  box-shadow: 6px 6px 0 var(--loop-blue);
+  margin: 28px 0 24px;
+}
+#loop-status { min-height: 1.5em; font-size: 14px; color: var(--loop-blue); font-weight: 600; }
+#loop button {
+  font: 600 15px/1 system-ui, -apple-system, sans-serif;
+  padding: 12px 18px;
+  color: var(--loop-key);
+  background: var(--loop-pink);
+  border: 2px solid var(--loop-key);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--loop-blue);
+  cursor: pointer;
+}
+#loop button:focus-visible { outline: 3px solid var(--loop-blue); outline-offset: 3px; }
+#loop button:disabled { background: #e4dfd3; color: var(--loop-dim); box-shadow: none; cursor: default; }
