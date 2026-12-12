@@ -92,3 +92,65 @@ export function toVideo(frames, delay) {
     step();
   });
 }
+
+// wait until a video has shown the frame at time t
+function seekTo(video, t) {
+  return new Promise((resolve) => {
+    if (Math.abs(video.currentTime - t) < 0.01) {
+      resolve();
+      return;
+    }
+    const done = () => {
+      video.removeEventListener("seeked", done);
+      resolve();
+    };
+    video.addEventListener("seeked", done);
+    video.currentTime = t;
+  });
+}
+
+// clips are short by design: only the first CLIP_SECONDS are used
+export const CLIP_SECONDS = 4;
+
+// print a video clip: sample frames evenly across the first few seconds, so the clip itself is the loop
+export async function animateVideo(video, options = {}) {
+  const o = { ...ANIMATE_DEFAULTS, ...options };
+  const span = Math.min(video.duration, CLIP_SECONDS);
+  const frames = [];
+  for (let k = 0; k < o.frames; k++) {
+    await seekTo(video, (k / o.frames) * span);
+    frames.push(printImage(video, o));
+    await tick();
+  }
+  // play at the clip's own speed: one loop lasts as long as the section it uses
+  return {
+    frames,
+    delay: Math.max(20, Math.round((span * 1000) / o.frames)),
+    truncated: video.duration > CLIP_SECONDS
+  };
+}
+
+// print an animated gif, frame by frame. needs the ImageDecoder api (chromium browsers for now)
+export async function animateGif(bytes, options = {}) {
+  if (typeof ImageDecoder === "undefined") {
+    throw new Error("fluoro: this browser can't read gif frames yet, try a video or a chromium browser");
+  }
+  const o = { ...ANIMATE_DEFAULTS, ...options };
+  const decoder = new ImageDecoder({ data: bytes, type: "image/gif" });
+  await decoder.tracks.ready;
+  const count = decoder.tracks.selectedTrack.frameCount;
+  const frames = [];
+  for (let k = 0; k < o.frames; k++) {
+    const index = Math.floor((k * count) / o.frames);
+    const { image } = await decoder.decode({ frameIndex: index });
+    const c = document.createElement("canvas");
+    c.width = image.displayWidth;
+    c.height = image.displayHeight;
+    c.getContext("2d").drawImage(image, 0, 0);
+    image.close();
+    frames.push(printImage(c, o));
+    await tick();
+  }
+  decoder.close();
+  return { frames, delay: Math.max(20, o.delay) };
+}

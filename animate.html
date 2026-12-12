@@ -28,10 +28,10 @@
 <body>
   <main>
     <h1>Animate an image, riso style</h1>
-    <p>Upload an image. Fluoro prints it in two inks and turns it into a short loop you can download as a GIF or a video. Your image stays on your computer.</p>
+    <p>Upload an image, a GIF, or a video. Fluoro prints it in two inks and turns it into a short loop you can download as a GIF or a video. Your file stays on your computer.</p>
 
     <div class="row">
-      <label>Image <input type="file" id="file" accept="image/*" /></label>
+      <label>Image <input type="file" id="file" accept="image/*,video/*" /></label>
     </div>
 
     <div class="row">
@@ -51,6 +51,19 @@
       </label>
       <label>Wobble <output id="wobbleO">2</output>
         <input type="range" id="wobble" min="0" max="6" step="1" value="2" />
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Inks
+        <select id="inks">
+          <option value="pink-blue">Pink and blue</option>
+          <option value="orange-teal">Orange and teal</option>
+          <option value="green-purple">Green and purple</option>
+        </select>
+      </label>
+      <label>Paper
+        <input type="color" id="paper" value="#f3f0e9" />
       </label>
     </div>
 
