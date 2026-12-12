@@ -39,7 +39,7 @@
     "type": "git",
     "url": "git+https://github.com/yafira/fluoro.git"
   },
-  "homepage": "https://fluoro-riso.vercel.app",
+  "homepage": "https://www.fluoro.ink",
   "devDependencies": {
     "esbuild": "^0.25.0"
   }
