@@ -19,13 +19,13 @@ Fluoro fakes risograph prints in the browser. It rebuilds the print process inst
 
 - [Add it to your site](#add-it-to-your-site)
 - [Try the tool](#try-the-tool)
-- [What's new in 0.4.0](#whats-new-in-040)
+- [What's new in 0.4.1](#whats-new-in-041)
 - [Fluoro Print](#fluoro-print)
 - [Fluoro Loop](#fluoro-loop)
 - [How it works](#how-it-works)
 - [Limits](#limits)
 
-## What's new in 0.4.0
+## What's new in 0.4.1
 
 - **Fluoro Loop**: a new page at [fluoro.ink/animate.html](https://www.fluoro.ink/animate.html) that turns a GIF or a short video into a looping riso print, and downloads it as a GIF or a video. It's also on the homepage. Clips are capped at four seconds.
 - **Print and Loop tabs**: the homepage now switches between Fluoro Print and Fluoro Loop.
