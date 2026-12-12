@@ -33,16 +33,46 @@
   box-shadow: 3px 3px 0 var(--loop-blue);
 }
 #loop select:disabled { opacity: 0.4; }
+.loop-stage {
+  position: relative;
+  max-width: 640px;
+  margin: 28px 0 24px;
+}
 #loop-preview {
   display: block;
   width: 100%;
-  max-width: 640px;
   height: auto;
   border: 2px solid var(--loop-key);
   background: var(--loop-paper);
   box-shadow: 6px 6px 0 var(--loop-blue);
-  margin: 28px 0 24px;
+  cursor: grab;
 }
+.loop-stage.is-over #loop-preview { background: #fff; }
+#loop .loop-empty {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  width: auto;
+  color: var(--loop-key);
+  background: var(--loop-paper);
+  border: 2px dashed var(--loop-key);
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+  cursor: pointer;
+}
+#loop .loop-empty[hidden] { display: none; }
+#loop .loop-empty svg { color: var(--loop-blue); }
+#loop .loop-empty:hover, #loop .loop-empty:focus-visible { background: #fff; }
+.loop-empty-title { font: 700 18px/1.2 system-ui, -apple-system, sans-serif; }
+.loop-empty-sub { font: 500 14px/1.2 system-ui, -apple-system, sans-serif; color: var(--loop-dim); }
+.loop-stage.is-over .loop-empty { background: #fff; border-color: var(--loop-blue); }
 #loop-status { min-height: 1.5em; font-size: 14px; color: var(--loop-blue); font-weight: 600; }
 #loop button {
   font: 600 15px/1 system-ui, -apple-system, sans-serif;

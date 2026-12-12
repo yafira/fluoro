@@ -7,8 +7,9 @@ const $ = (id) => document.getElementById("loop-" + id);
 const preview = $("preview");
 const pctx = preview.getContext("2d");
 const status = $("status");
-const btnGif = $("dl-gif");
-const btnVideo = $("dl-video");
+const btnDownload = $("download");
+const stage = $("stage");
+const empty = $("empty");
 
 let loop = null; // { frames, delay, truncated }
 let timer = null;
@@ -26,6 +27,7 @@ function play() {
   if (!loop) return;
   preview.width = loop.frames[0].width;
   preview.height = loop.frames[0].height;
+  empty.hidden = true;
   let i = 0;
   const draw = () => {
     pctx.drawImage(loop.frames[i], 0, 0);
@@ -55,8 +57,8 @@ async function render() {
   const id = ++runId;
   if (!picture) return;
   setStatus("printing frames…");
-  btnGif.disabled = true;
-  btnVideo.disabled = true;
+  btnDownload.disabled = true;
+  btnDownload.textContent = picture.kind === "video" ? "Download video" : "Download GIF";
   try {
     const o = options();
     const result = picture.kind === "video"
@@ -65,8 +67,7 @@ async function render() {
     if (id !== runId) return; // a newer change took over
     loop = result;
     play();
-    btnGif.disabled = false;
-    btnVideo.disabled = false;
+    btnDownload.disabled = false;
     setStatus(result.truncated ? "using the first 4 seconds of this clip" : "");
   } catch (err) {
     setStatus(err.message);
@@ -74,9 +75,7 @@ async function render() {
 }
 
 // read the file as a gif or a video and keep it apart from the page
-$("file").addEventListener("change", async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
+async function loadFile(file) {
   picture = null;
   loop = null;
   try {
@@ -103,6 +102,50 @@ $("file").addEventListener("change", async (e) => {
   } catch (err) {
     setStatus(err.message || "that file didn't load");
   }
+}
+
+$("file").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  e.target.value = ""; // so picking the same file again still fires change
+  if (file) loadFile(file);
+});
+
+// the box takes a dropped gif or video, and the click on the empty box opens the picker
+empty.addEventListener("click", () => $("file").click());
+empty.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    $("file").click();
+  }
+});
+
+// keep the browser from opening a file that misses the box
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => e.preventDefault());
+
+stage.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  stage.classList.add("is-over");
+});
+stage.addEventListener("dragleave", (e) => {
+  if (!stage.contains(e.relatedTarget)) stage.classList.remove("is-over");
+});
+stage.addEventListener("drop", (e) => {
+  e.preventDefault();
+  stage.classList.remove("is-over");
+  const file = e.dataTransfer.files[0];
+  if (file) loadFile(file);
+});
+
+// the printed loop can be dragged out as a gif file, to the desktop or into another app
+preview.addEventListener("dragstart", (e) => {
+  if (!loop || !e.dataTransfer.items) {
+    e.preventDefault();
+    return;
+  }
+  const gif = new File([toGif(loop.frames, loop.delay)], "fluoro.gif", { type: "image/gif" });
+  e.dataTransfer.items.add(gif);
+  e.dataTransfer.effectAllowed = "copy";
 });
 
 ["frames", "speed"].forEach((id) => {
@@ -127,26 +170,24 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-btnGif.addEventListener("click", () => {
-  if (!loop) return;
-  setStatus("encoding gif…");
-  setTimeout(() => {
-    download(toGif(loop.frames, loop.delay), "fluoro.gif");
-    setStatus("");
-  }, 20);
-});
-
-btnVideo.addEventListener("click", async () => {
-  if (!loop) return;
-  setStatus("recording video (one loop, in real time)…");
-  btnVideo.disabled = true;
+// one download: a video upload comes back as a video, a gif upload as a gif
+btnDownload.addEventListener("click", async () => {
+  if (!loop || !picture) return;
+  btnDownload.disabled = true;
   try {
-    const blob = await toVideo(loop.frames, loop.delay);
-    const ext = blob.type.includes("mp4") ? "mp4" : "webm";
-    download(blob, `fluoro.${ext}`);
+    if (picture.kind === "video") {
+      setStatus("recording video (one loop, in real time)…");
+      const blob = await toVideo(loop.frames, loop.delay);
+      const ext = blob.type.includes("mp4") ? "mp4" : "webm";
+      download(blob, `fluoro.${ext}`);
+    } else {
+      setStatus("encoding gif…");
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      download(toGif(loop.frames, loop.delay), "fluoro.gif");
+    }
     setStatus("");
   } catch (err) {
     setStatus(err.message);
   }
-  btnVideo.disabled = false;
+  btnDownload.disabled = false;
 });

@@ -42,12 +42,22 @@
           </label>
         </div>
 
-        <canvas id="loop-preview" aria-label="riso preview of the clip"></canvas>
+        <div class="loop-stage" id="loop-stage">
+          <canvas id="loop-preview" draggable="true" aria-label="riso preview of the clip. drag it out to save the gif"></canvas>
+          <button type="button" class="loop-empty" id="loop-empty">
+            <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+              <rect x="6" y="10" width="36" height="28" rx="3" />
+              <path d="M6 18h6M36 18h6M6 30h6M36 30h6" />
+              <path d="M20 19v10l9-5z" fill="currentColor" />
+            </svg>
+            <span class="loop-empty-title">Drop a GIF or video here</span>
+            <span class="loop-empty-sub">or click to browse</span>
+          </button>
+        </div>
         <p id="loop-status" role="status"></p>
 
         <div class="row">
-          <button type="button" id="loop-dl-gif" disabled>Download GIF</button>
-          <button type="button" id="loop-dl-video" disabled>Download video</button>
+          <button type="button" id="loop-download" disabled>Download</button>
         </div>
       </section>
     <p><a href="index.html">Fluoro Print</a> handles still images.</p>
