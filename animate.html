@@ -43,6 +43,28 @@
           </label>
         </div>
 
+        <div class="row">
+          <label>Screen
+            <select id="loop-screen">
+              <option value="halftone">Halftone dots</option>
+              <option value="bayer">Bayer dither</option>
+              <option value="noise">Noise</option>
+            </select>
+          </label>
+          <label>Cell size <output id="loop-cellO">6</output>
+            <input type="range" id="loop-cell" min="3" max="12" step="1" value="6" />
+          </label>
+          <label>Contrast <output id="loop-contrastO">1.2</output>
+            <input type="range" id="loop-contrast" min="0.6" max="2" step="0.1" value="1.2" />
+          </label>
+          <label>Misregistration <output id="loop-misregO">2</output>
+            <input type="range" id="loop-misreg" min="0" max="6" step="1" value="2" />
+          </label>
+          <label>Grain <output id="loop-grainO">0.08</output>
+            <input type="range" id="loop-grain" min="0" max="0.3" step="0.01" value="0.08" />
+          </label>
+        </div>
+
         <div class="loop-stage" id="loop-stage">
           <canvas id="loop-preview" draggable="true" aria-label="riso preview of the clip. drag it out to save the gif"></canvas>
           <button type="button" class="loop-empty" id="loop-empty">

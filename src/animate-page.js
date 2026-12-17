@@ -44,7 +44,12 @@ function options() {
     delay: parseInt($("speed").value, 10),
     inkA: inks[0],
     inkB: inks[1],
-    paper: $("paper").value
+    paper: $("paper").value,
+    screen: $("screen").value,
+    cell: parseInt($("cell").value, 10),
+    contrast: parseFloat($("contrast").value),
+    misregistration: parseFloat($("misreg").value),
+    grain: parseFloat($("grain").value)
   };
 }
 
@@ -148,7 +153,7 @@ preview.addEventListener("dragstart", (e) => {
   e.dataTransfer.effectAllowed = "copy";
 });
 
-["frames", "speed"].forEach((id) => {
+["frames", "speed", "cell", "contrast", "misreg", "grain"].forEach((id) => {
   $(id).addEventListener("input", () => {
     $(id + "O") && ($(id + "O").textContent = $(id).value);
     render();
@@ -156,7 +161,7 @@ preview.addEventListener("dragstart", (e) => {
 });
 
 // the ink and paper pickers re-print the same clip with new colors
-["inks", "paper"].forEach((id) => {
+["inks", "paper", "screen"].forEach((id) => {
   $(id).addEventListener("input", render);
   $(id).addEventListener("change", render);
 });
