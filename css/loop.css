@@ -135,22 +135,32 @@
 .loop-back { margin: 0 0 12px; font: 600 14px/1 system-ui, -apple-system, sans-serif; }
 .loop-back a { color: var(--loop-blue); }
 
-/* the controls sit in a column beside the preview */
+/* the controls sit in a left column beside the preview, all lined up on one edge */
 .loop-layout {
   display: grid;
   grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
   gap: 40px;
   align-items: start;
 }
-.loop-controls .row {
+#loop .loop-controls { display: flex; flex-direction: column; gap: 22px; }
+#loop .loop-controls .row {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 18px;
-  margin-bottom: 0;
+  gap: 22px;
+  margin: 0;
 }
-.loop-controls input[type="range"] { width: 100%; }
-.loop-main .loop-stage { margin: 0 0 24px; }
+#loop .loop-controls label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+#loop .loop-controls input[type="range"] { width: 100%; max-width: 260px; margin: 0; }
+#loop .loop-controls select { width: 100%; max-width: 260px; }
+#loop .loop-main .loop-stage { margin: 0 0 24px; }
 @media (max-width: 760px) {
   .loop-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
