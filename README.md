@@ -19,12 +19,18 @@ Fluoro fakes risograph prints in the browser. It rebuilds the print process inst
 
 - [Add it to your site](#add-it-to-your-site)
 - [Try the tool](#try-the-tool)
+- [What's new in 0.4.4](#whats-new-in-044)
 - [What's new in 0.4.3](#whats-new-in-043)
 - [What's new in 0.4.1](#whats-new-in-041)
 - [Fluoro Print](#fluoro-print)
 - [Fluoro Loop](#fluoro-loop)
 - [How it works](#how-it-works)
 - [Limits](#limits)
+
+## What's new in 0.4.4
+
+- **Print controls on Fluoro Loop**: choose the screen (halftone dots, Bayer dither, or noise), then adjust the cell size, contrast, misregistration and grain. Each change reprints the loop.
+- **Heading and tag**: the homepage section is now "Make a loop", the blinking "new" tag sits on the Loop tab, and the Fluoro heading links back to the homepage.
 
 ## What's new in 0.4.3
 
@@ -169,7 +175,7 @@ To run it locally, open `index.html` in a browser; it works from `file://`. To w
 
 ## Fluoro Loop
 
-[Fluoro Loop](https://www.fluoro.ink/animate) turns a GIF or a short video into a looping riso print in the browser. Drop a file onto the box, or click it to browse. Pick the inks and paper, then download one loop: a GIF comes back as a GIF, and a video as a video. You can also drag the loop straight out of the preview as a GIF. Clips are capped at the first four seconds, and a video plays back at its own speed. Your file stays on your computer.
+[Fluoro Loop](https://www.fluoro.ink/animate) turns a GIF or a short video into a looping riso print in the browser. Drop a file onto the box, or click it to browse. Pick the inks and paper, then download one loop: a GIF comes back as a GIF, and a video as a video. You can also drag the loop straight out of the preview as a GIF. Choose the screen (halftone dots, Bayer dither, or noise), then adjust the cell size, contrast, misregistration and grain to change the print. Clips are capped at the first four seconds, and a video plays back at its own speed. Your file stays on your computer.
 
 ![A riso loop made with Fluoro Loop](examples/riso-loop-example.gif)
 
