@@ -19,6 +19,7 @@ Fluoro fakes risograph prints in the browser. It rebuilds the print process inst
 
 - [Add it to your site](#add-it-to-your-site)
 - [Try the tool](#try-the-tool)
+- [What's new in 0.5.0](#whats-new-in-050)
 - [What's new in 0.4.4](#whats-new-in-044)
 - [What's new in 0.4.3](#whats-new-in-043)
 - [What's new in 0.4.1](#whats-new-in-041)
@@ -26,6 +27,10 @@ Fluoro fakes risograph prints in the browser. It rebuilds the print process inst
 - [Fluoro Loop](#fluoro-loop)
 - [How it works](#how-it-works)
 - [Limits](#limits)
+
+## What's new in 0.5.0
+
+- **Five new ink presets**: yellow and blue, red and green, yellow and purple, teal and pink, and black and orange. They work in Fluoro Print, on live pages, in Fluoro Loop, and in the `inks` option of the animation helpers.
 
 ## What's new in 0.4.4
 
@@ -66,7 +71,7 @@ Settings go on the script tag as attributes:
 
 | Attribute | What it does | Example |
 | --- | --- | --- |
-| `data-inks` | Picks an ink preset: `pink-blue` (default), `orange-teal` or `green-purple`. | `data-inks="orange-teal"` |
+| `data-inks` | Picks an ink preset: `pink-blue` (default), `orange-teal`, `green-purple`, `yellow-blue`, `red-green`, `yellow-purple`, `teal-pink` or `black-orange`. | `data-inks="orange-teal"` |
 | `data-ink-a`, `data-ink-b` | Sets each ink to any color, overriding the preset. | `data-ink-a="#ff48b0"` |
 | `data-paper` | Sets the paper color. | `data-paper="#fdf6e3"` |
 | `data-grain` | Sets the grain strength. The default is `1.5`; lower is cleaner. | `data-grain="1"` |
