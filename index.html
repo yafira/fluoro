@@ -321,6 +321,8 @@
         <h2>Make a loop</h2>
         <p>Upload a GIF or a short video of up to four seconds. Your file stays on your computer.</p>
 
+        <div class="loop-layout">
+        <div class="loop-controls">
         <div class="row">
           <label>Clip <input type="file" id="loop-file" accept="video/*,image/gif" /></label>
         </div>
@@ -369,6 +371,8 @@
           </label>
         </div>
 
+        </div>
+        <div class="loop-main">
         <div class="loop-stage" id="loop-stage">
           <canvas id="loop-preview" draggable="true" aria-label="riso preview of the clip. drag it out to save the gif"></canvas>
           <button type="button" class="loop-empty" id="loop-empty">
@@ -385,6 +389,8 @@
 
         <div class="row">
           <button type="button" id="loop-download" disabled>Download</button>
+        </div>
+        </div>
         </div>
       </section>
 

@@ -134,3 +134,23 @@
 .riso-name a { color: inherit; text-decoration: none; }
 .loop-back { margin: 0 0 12px; font: 600 14px/1 system-ui, -apple-system, sans-serif; }
 .loop-back a { color: var(--loop-blue); }
+
+/* the controls sit in a column beside the preview */
+.loop-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.loop-controls .row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  margin-bottom: 0;
+}
+.loop-controls input[type="range"] { width: 100%; }
+.loop-main .loop-stage { margin: 0 0 24px; }
+@media (max-width: 760px) {
+  .loop-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
